@@ -1,0 +1,3 @@
+@echo off
+echo Running Selenium tests...
+pytest -q
