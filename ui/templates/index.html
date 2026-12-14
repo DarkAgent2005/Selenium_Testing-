@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f4">
+  <title>OTP Verification · STQA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Manrope", "Segoe UI", sans-serif;
+      color: #172d35;
+      background: #f5f7f4;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      --ink: #172d35;
+      --muted: #718187;
+      --teal: #167c72;
+      --teal-dark: #10665f;
+      --line: #e4ebe7;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 48px 20px;
+      background:
+        radial-gradient(ellipse at 12% 12%, rgba(196, 225, 214, .42), transparent 34%),
+        radial-gradient(ellipse at 88% 86%, rgba(245, 222, 196, .36), transparent 30%),
+        #f5f7f4;
+    }
+
+    button, input { font: inherit; }
+
+    .page { width: min(100%, 470px); }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin: 0 0 18px;
+      color: #61746f;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      display: inline-grid;
+      width: 25px;
+      height: 25px;
+      place-items: center;
+      border-radius: 8px;
+      background: #dceee7;
+      color: var(--teal-dark);
+      font-size: 13px;
+      letter-spacing: 0;
+    }
+
+    .card {
+      overflow: hidden;
+      border: 1px solid rgba(218, 228, 223, .95);
+      border-radius: 24px;
+      background: #fff;
+      box-shadow: 0 24px 70px rgba(32, 63, 54, .11), 0 3px 10px rgba(32, 63, 54, .04);
+    }
+
+    .card-header { padding: 34px 36px 27px; }
+
+    .step {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--teal);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .step-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #e9a46c;
+      box-shadow: 0 0 0 3px #fbf0e7;
+    }
+
+    h1 {
+      margin: 15px 0 9px;
+      color: var(--ink);
+      font-size: clamp(26px, 6vw, 32px);
+      font-weight: 800;
+      letter-spacing: -.055em;
+      line-height: 1.15;
+    }
+
+    .intro {
+      max-width: 340px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .card-content {
+      display: grid;
+      gap: 20px;
+      padding: 0 36px 32px;
+    }
+
+    .send-button {
+      display: flex;
+      width: 100%;
+      min-height: 52px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--teal);
+      color: #fff;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 800;
+      transition: background .18s ease, transform .18s ease, box-shadow .18s ease;
+      box-shadow: 0 7px 16px rgba(22, 124, 114, .18);
+    }
+
+    .send-button:hover { background: var(--teal-dark); transform: translateY(-1px); }
+    .send-button:active { transform: translateY(0); }
+
+    .arrow { font-size: 17px; line-height: 1; }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: -3px 0;
+      color: #9aa8a3;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .divider::before, .divider::after {
+      height: 1px;
+      flex: 1;
+      background: var(--line);
+      content: "";
+    }
+
+    .verify-panel {
+      padding: 19px;
+      border: 1px solid #e8eeea;
+      border-radius: 16px;
+      background: #f8faf8;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    label { color: var(--ink); font-size: 13px; font-weight: 800; }
+
+    .hint { color: #8a9994; font-size: 11px; }
+
+    .input-row { display: flex; gap: 10px; margin-top: 11px; }
+
+    #otp {
+      width: 100%;
+      min-width: 0;
+      height: 49px;
+      padding: 0 14px;
+      border: 1px solid #dfe8e3;
+      border-radius: 10px;
+      outline: none;
+      background: #fff;
+      color: var(--ink);
+      font-family: "DM Mono", Consolas, monospace;
+      font-size: 17px;
+      letter-spacing: .14em;
+      transition: border-color .18s ease, box-shadow .18s ease;
+    }
+
+    #otp::placeholder { color: #b7c1bd; font-size: 13px; letter-spacing: .02em; }
+    #otp:focus { border-color: #51a99b; box-shadow: 0 0 0 3px rgba(22, 124, 114, .12); }
+
+    .verify-button {
+      min-width: 94px;
+      padding: 0 17px;
+      border: 0;
+      border-radius: 10px;
+      background: #f1e4d7;
+      color: #79513b;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 800;
+      transition: background .18s ease;
+    }
+
+    .verify-button:hover { background: #ead7c5; }
+    button:focus-visible { outline: 3px solid rgba(22, 124, 114, .35); outline-offset: 3px; }
+
+    .expiry {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 13px 0 0;
+      color: #83918c;
+      font-size: 11px;
+    }
+
+    .clock { color: #d18d5c; font-size: 13px; }
+
+    #ttl {
+      color: #465e57;
+      font-family: "DM Mono", Consolas, monospace;
+      font-weight: 500;
+    }
+
+    #toast {
+      margin: 0;
+      padding: 12px 14px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    #toast[hidden] { display: none; }
+    #toast.success { border-color: #c4e6d6; background: #eef8f2; color: #28664d; }
+    #toast.error { border-color: #f1d0c8; background: #fff3f0; color: #a14839; }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 36px;
+      border-top: 1px solid #edf1ee;
+      background: #fcfdfc;
+      color: #899791;
+      font-size: 10px;
+    }
+
+    .footer-brand { color: #536a63; font-weight: 800; letter-spacing: .04em; }
+
+    @media (max-width: 480px) {
+      body { padding: 30px 16px; }
+      .card-header { padding: 28px 24px 22px; }
+      .card-content { padding: 0 24px 26px; }
+      .card-footer { padding: 15px 24px; }
+      .verify-panel { padding: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <p class="eyebrow"><span class="brand-mark" aria-hidden="true">S</span> STQA Secure Access</p>
+    <section class="card" aria-labelledby="page-title">
+      <header class="card-header">
+        <div class="step"><span class="step-dot" aria-hidden="true"></span> One-time passcode</div>
+        <h1 id="page-title">Verify it’s you</h1>
+        <p class="intro">Request a one-time code, then enter it below to complete your secure verification.</p>
+      </header>
+
+      <div class="card-content">
+        <button id="sendBtn" class="send-button" type="button">
+          Request OTP <span class="arrow" aria-hidden="true">→</span>
+        </button>
+
+        <div class="divider" aria-hidden="true">Then verify</div>
+
+        <div class="verify-panel">
+          <div class="label-row">
+            <label for="otp">Your verification code</label>
+            <span class="hint">6 digits</span>
+          </div>
+          <div class="input-row">
+            <input id="otp" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter code" aria-describedby="expiry">
+            <button id="verifyBtn" class="verify-button" type="button">Verify</button>
+          </div>
+          <p class="expiry" id="expiry"><span class="clock" aria-hidden="true">◷</span> Code expires in <span id="ttl" aria-live="polite">--</span> seconds</p>
+        </div>
+
+        <div id="toast" role="status" aria-live="polite" hidden></div>
+      </div>
+
+      <footer class="card-footer">
+        <span class="footer-brand">STQA · OTP WORKFLOW</span>
+        <span>Mock SMS · Expiry protection</span>
+      </footer>
+    </section>
+  </main>
+
+<script>
+  const toast = document.getElementById('toast');
+  const ttlEl = document.getElementById('ttl');
+  let expiry = 0;
+
+  function showToast(message, ok=true) {
+    toast.textContent = message;
+    toast.className = ok ? "success" : "error";
+    toast.hidden = false;
+    setTimeout(() => { toast.hidden = true; }, 3500);
+  }
+
+  function updateTTL() {
+    const now = Math.floor(Date.now() / 1000);
+    const left = Math.max(0, expiry - now);
+    ttlEl.textContent = left;
+  }
+  setInterval(updateTTL, 1000);
+
+  document.getElementById('sendBtn').addEventListener('click', async () => {
+    const r = await fetch('/api/send_otp');
+    const data = await r.json();
+    expiry = data.expires_at;
+    showToast('OTP sent (mock) — check console / API!', true);
+  });
+
+  document.getElementById('verifyBtn').addEventListener('click', async () => {
+    const otp = document.getElementById('otp').value.trim();
+    const form = new FormData();
+    form.append('otp', otp);
+    const r = await fetch('/verify', { method: 'POST', body: form });
+    const ok = r.ok;
+    const data = await r.json();
+    showToast(data.message, ok);
+  });
+
+  const initialRemaining = {{ remaining|tojson }};
+  if (initialRemaining > 0) {
+    const now = Math.floor(Date.now() / 1000);
+    expiry = now + initialRemaining;
+  }
+</script>
+</body>
+</html>
